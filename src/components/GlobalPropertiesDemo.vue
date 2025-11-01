@@ -137,7 +137,6 @@ function handleClick() {
   console.log(internalInstance?.proxy?.$appInfo)
 }
 </script>`
-</script>
 
 <style scoped>
 .global-properties-container {
