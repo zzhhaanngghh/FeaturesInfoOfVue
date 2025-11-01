@@ -69,6 +69,9 @@ const routes = [
   },
   { path: '/pinia', name: 'pinia', component: () => import('../components/PiniaDemo.vue') },
   { path: '/script-setup', name: 'script-setup', component: () => import('../components/ScriptSetup.vue') },
+  { path: '/provide-inject', name: 'provide-inject', component: () => import('../components/ProvideInjectDemo.vue') },
+  { path: '/async-components', name: 'async-components', component: () => import('../components/AsyncComponentsDemo.vue') },
+  { path: '/global-properties', name: 'global-properties', component: () => import('../components/GlobalPropertiesDemo.vue') },
   // 捕获所有未匹配的路由，重定向到首页
   {
     path: '/:pathMatch(.*)*',

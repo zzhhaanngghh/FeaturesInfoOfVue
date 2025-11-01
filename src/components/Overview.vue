@@ -44,7 +44,10 @@ const features = ref([
   { id: '/vue-router', title: 'Vue Router 路由管理', description: 'Vue Router 在 Vue 3 中的路由管理与导航', icon: '🗺️' },
   { id: '/advanced-features', title: 'Vue 3 高级特性', description: 'Vue 3 中的高级功能与最佳实践', icon: '💡' },
   { id: '/pinia', title: 'Pinia 状态管理', description: 'Vue 3 官方推荐的状态管理库，提供简洁 API 和更好的 TypeScript 支持', icon: '📦' },
-  { id: '/script-setup', title: 'Script Setup 语法', description: 'Vue 3.2+ 提供的简化组合式API写法，减少模板代码，提高开发效率', icon: '📝' }
+  { id: '/script-setup', title: 'Script Setup 语法', description: 'Vue 3.2+ 提供的简化组合式API写法，减少模板代码，提高开发效率', icon: '📝' },
+  { id: '/provide-inject', title: 'Provide/Inject API', description: 'Vue 3中的依赖注入模式，实现跨层级组件通信', icon: '🔄' },
+  { id: '/async-components', title: '异步组件', description: '按需加载组件，提升应用性能，支持代码分割和加载状态管理', icon: '⚡' },
+  { id: '/global-properties', title: '全局属性', description: '在应用实例上挂载全局属性和方法，便于在所有组件中访问', icon: '🌍' }
 ])
 </script>
 
