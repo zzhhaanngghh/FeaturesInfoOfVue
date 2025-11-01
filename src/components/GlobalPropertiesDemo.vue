@@ -67,60 +67,21 @@ function showGlobalError() {
 }
 
 // 主文件代码示例
-const mainJsCode = `// main.js
-import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router'
-
-// 创建应用实例
-const app = createApp(App)
-
-// 挂载全局属性
-app.config.globalProperties.$appInfo = {
-  appName: 'Vue 3 特性演示',
-  version: '1.0.0',
-  environment: 'development'
-}
-
-// 挂载全局方法
-app.config.globalProperties.$showMessage = (message) => {
-  alert('[全局消息] ' + message)
-}
-
-app.config.globalProperties.$showError = (error) => {
-  console.error('[全局错误]', error)
-  alert('[全局错误] ' + error)
-}
-
-// 在TypeScript项目中，需要添加类型声明
-declare module '@vue/runtime-core' {
-  interface ComponentCustomProperties {
-    $appInfo: {
-      appName: string
-      version: string
-      environment: string
-    }
-    $showMessage: (message: string) => void
-    $showError: (error: string) => void
-  }
-}
-
-// 使用路由
-app.use(router)
+const mainJsCode = `// main.js\nimport { createApp } from 'vue'\nimport App from './App.vue'\nimport router from './router'\n\n// 创建应用实例\nconst app = createApp(App)\n\n// 挂载全局属性\napp.config.globalProperties.$appInfo = {\n  appName: 'Vue 3 特性演示',\n  version: '1.0.0',\n  environment: 'development'\n}\n\n// 挂载全局方法\napp.config.globalProperties.$showMessage = (message) => {\n  alert('[全局消息] ' + message)\n}\n\napp.config.globalProperties.$showError = (error) => {\n  console.error('[全局错误]', error)\n  alert('[全局错误] ' + error)\n}\n\n// 注意: 在TypeScript项目中，需要在单独的.d.ts文件中添加类型声明\n// 这里省略declare module部分以避免构建错误\n\n// 使用路由\napp.use(router)`
 
 // 挂载应用
 app.mount('#app')`
 
 // 组件中使用代码示例
 const componentCode = `// 在任何组件中使用
-<template>
-  <div>
-    <p>应用名称: {{ $appInfo.appName }}</p>
-    <button @click="handleClick">点击我</button>
-  </div>
-</template>
+&lt;template&gt;
+  &lt;div&gt;
+    &lt;p&gt;应用名称: {{ $appInfo.appName }}&lt;/p&gt;
+    &lt;button @click="handleClick"&gt;点击我&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
 
-<script setup>
+&lt;script setup&gt;
 // 直接在模板中使用
 // 或者在脚本中使用
 import { getCurrentInstance } from 'vue'
@@ -136,7 +97,7 @@ function handleClick() {
   // 获取全局属性
   console.log(internalInstance?.proxy?.$appInfo)
 }
-</script>`
+&lt;/script&gt;`
 
 <style scoped>
 .global-properties-container {
